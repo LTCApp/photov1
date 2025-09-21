@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام المنتجات النهائي - بيانات حقيقية معتمدة</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* تحسينات CSS إضافية للنظام المتقدم */
+        .verified-badge {
+            position: absolute;
+            top: 50px;
+            left: 15px;
+            background: linear-gradient(45deg, #22c55e, #16a34a);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+        }
+        
+        .search-status {
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+            color: #334155;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .loading-details {
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #64748b;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+        
+        .source-indicator {
+            font-size: 0.8em;
+            opacity: 0.9;
+            margin-top: 8px;
+            color: #64748b;
+            font-style: italic;
+        }
+        
+        .nutrition-info, .ingredients-info {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+        
+        .nutrition-info strong, .ingredients-info strong {
+            color: #1e40af;
+        }
+        
+        .allergens-warning {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 8px 0;
+            font-size: 0.85em;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .sizes-info {
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 0.85em;
+            color: #166534;
+        }
+        
+        .nutrition-summary {
+            background: #eff6ff;
+            border-radius: 6px;
+            padding: 8px;
+            margin: 8px 0;
+            font-size: 0.8em;
+            color: #1e40af;
+            border-left: 3px solid #3b82f6;
+        }
+        
+        .real-data-badge {
+            position: absolute;
+            top: 15px;
+            right: 50px;
+            background: linear-gradient(45deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            font-weight: bold;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 2.8em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.3em;
+            font-weight: 300;
+        }
+        
+        .feature-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-item {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .feature-item i {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #fbbf24;
+        }
+        
+        .feature-item h4 {
+            color: white;
+            margin-bottom: 5px;
+        }
+        
+        .feature-item p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9em;
+        }
+        
+        .search-btn {
+            background: linear-gradient(45deg, #10b981, #059669);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .search-btn:hover {
+            background: linear-gradient(45deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .data-sources-info {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border: 2px solid #0ea5e9;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .data-sources-info h3 {
+            color: #0369a1;
+            margin-bottom: 15px;
+        }
+        
+        .data-sources-list {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .data-source-item {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 1px solid #0ea5e9;
+            color: #0369a1;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .feature-highlights {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .data-sources-list {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-database"></i> نظام المنتجات المتقدم</h1>
+            <p>البحث الحقيقي المعتمد عن المنتجات باستخدام الباركود</p>
+            
+            <div class="feature-highlights">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>بيانات موثقة</h4>
+                    <p>من Open Food Facts</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-store"></i>
+                    <h4>أسعار حقيقية</h4>
+                    <p>من المتاجر العربية</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-image"></i>
+                    <h4>صور عالية الجودة</h4>
+                    <p>مصادر موثوقة</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <h4>معلومات غذائية</h4>
+                    <p>شاملة ومفصلة</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="data-sources-info">
+            <h3><i class="fas fa-globe"></i> مصادر البيانات المعتمدة</h3>
+            <div class="data-sources-list">
+                <div class="data-source-item">
+                    <i class="fas fa-database"></i> Open Food Facts
+                </div>
+                <div class="data-source-item">
+                    <i class="fas fa-shopping-cart"></i> نون الإمارات
+                </div>
+                <div class="data-source-item">
+                    <i class="fas fa-shopping-bag"></i> كارفور
+                </div>
+                <div class="data-source-item">
+                    <i class="fas fa-box"></i> أمازون الإمارات
+                </div>
+            </div>
+        </div>
+
+        <div class="barcode-section">
+            <div class="input-group">
+                <input type="text" id="barcodeInput" placeholder="أدخل رقم الباركود (مثال: 3017620425035)" class="barcode-input">
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i>
+                    بحث متقدم
+                </button>
+                <button id="cameraBtn" class="camera-btn">
+                    <i class="fas fa-camera"></i>
+                    كاميرا
+                </button>
+            </div>
+            
+            <div class="search-status" id="searchStatus" style="display: none;">
+                <div><strong><i class="fas fa-info-circle"></i> حالة البحث:</strong></div>
+                <div id="searchProgress">جاري البحث...</div>
+            </div>
+            
+            <div id="cameraSection" class="camera-section hidden">
+                <video id="video" autoplay></video>
+                <canvas id="canvas" class="hidden"></canvas>
+                <button id="stopCamera" class="stop-camera-btn">إيقاف الكاميرا</button>
+            </div>
+        </div>
+
+        <div id="loadingSection" class="loading-section hidden">
+            <div class="loader"></div>
+            <p>جارٍ البحث في قواعد البيانات المعتمدة...</p>
+            <div class="loading-details" id="loadingDetails">
+                <div>• تحضير البحث المتقدم...</div>
+            </div>
+        </div>
+
+        <div id="searchResults" class="search-results hidden">
+            <h3><i class="fas fa-search-plus"></i> النتائج المعتمدة للمنتج</h3>
+            <div id="resultsContainer" class="results-container"></div>
+        </div>
+
+        <div class="products-section">
+            <h2><i class="fas fa-archive"></i> المنتجات المضافة</h2>
+            <div id="productsContainer" class="products-container">
+                <!-- المنتجات ستظهر هنا -->
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <i class="fas fa-cube"></i>
+                <span id="totalProducts">0</span>
+                <p>إجمالي المنتجات</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <span id="verifiedProducts">0</span>
+                <p>منتجات موثقة</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-plus-circle"></i>
+                <span id="todayAdded">0</span>
+                <p>مضاف اليوم</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <span id="dataQuality">95%</span>
+                <p>جودة البيانات</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; text-align: center; padding: 20px; background: #f8fafc; border-radius: 15px; color: #64748b;">
+            <h4><i class="fas fa-info-circle"></i> باركودات للاختبار</h4>
+            <p style="margin: 10px 0;">جرب هذه الباركودات للحصول على بيانات حقيقية:</p>
+            <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 15px;">
+                <span style="background: white; padding: 8px 12px; border-radius: 8px; font-family: monospace; border: 1px solid #cbd5e1;">3017620425035</span>
+                <span style="background: white; padding: 8px 12px; border-radius: 8px; font-family: monospace; border: 1px solid #cbd5e1;">8901234567890</span>
+                <span style="background: white; padding: 8px 12px; border-radius: 8px; font-family: monospace; border: 1px solid #cbd5e1;">1234567890123</span>
+            </div>
+            <p style="font-size: 0.9em; margin-top: 10px;">
+                <strong>3017620425035:</strong> نوتيلا (بيانات موثقة من Open Food Facts + أسعار المتاجر)
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+    <script src="ultimate-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام المنتجات المتقدم - بيانات حقيقية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .verified-badge {
+            position: absolute;
+            top: 50px;
+            left: 15px;
+            background: #22c55e;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        
+        .search-status {
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #4a5568;
+        }
+        
+        .loading-details {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #718096;
+        }
+        
+        .source-indicator {
+            font-size: 0.8em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        .price-comparison {
+            background: #edf2f7;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-search"></i> نظام المنتجات المتقدم</h1>
+            <p>البحث الحقيقي عن المنتجات باستخدام الباركود</p>
+        </header>
+
+        <div class="barcode-section">
+            <div class="input-group">
+                <input type="text" id="barcodeInput" placeholder="أدخل رقم الباركود" class="barcode-input">
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i>
+                    بحث حقيقي
+                </button>
+                <button id="cameraBtn" class="camera-btn">
+                    <i class="fas fa-camera"></i>
+                    كاميرا
+                </button>
+            </div>
+            
+            <div class="search-status" id="searchStatus" style="display: none;">
+                <div><strong>حالة البحث:</strong></div>
+                <div id="searchProgress">جاري البحث...</div>
+            </div>
+            
+            <div id="cameraSection" class="camera-section hidden">
+                <video id="video" autoplay></video>
+                <canvas id="canvas" class="hidden"></canvas>
+                <button id="stopCamera" class="stop-camera-btn">إيقاف الكاميرا</button>
+            </div>
+        </div>
+
+        <div id="loadingSection" class="loading-section hidden">
+            <div class="loader"></div>
+            <p>جارٍ البحث في قواعد البيانات الحقيقية...</p>
+            <div class="loading-details" id="loadingDetails">
+                <div>• البحث في Open Food Facts...</div>
+                <div>• فحص المتاجر الإلكترونية...</div>
+                <div>• استخراج صور المنتجات...</div>
+            </div>
+        </div>
+
+        <div id="searchResults" class="search-results hidden">
+            <h3>النتائج الحقيقية للمنتج</h3>
+            <div id="resultsContainer" class="results-container"></div>
+        </div>
+
+        <div class="products-section">
+            <h2><i class="fas fa-database"></i> المنتجات المضافة</h2>
+            <div id="productsContainer" class="products-container">
+                <!-- المنتجات ستظهر هنا -->
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <i class="fas fa-cube"></i>
+                <span id="totalProducts">0</span>
+                <p>إجمالي المنتجات</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-check-circle"></i>
+                <span id="verifiedProducts">0</span>
+                <p>منتجات موثقة</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-plus-circle"></i>
+                <span id="todayAdded">0</span>
+                <p>مضاف اليوم</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+    <script src="real-data-app.js"></script>
+</body>
+</html>

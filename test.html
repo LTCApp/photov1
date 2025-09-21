@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>اختبار نظام المنتجات</title>
+    <style>
+        body { font-family: Arial; direction: rtl; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .barcode { font-family: monospace; background: #f0f0f0; padding: 5px; }
+    </style>
+</head>
+<body>
+    <h1>اختبار نظام إدارة المنتجات</h1>
+    
+    <div class="test-section">
+        <h2>خطوات الاختبار:</h2>
+        <ol>
+            <li>افتح ملف index.html في متصفح حديث</li>
+            <li>جرب إدخال أحد الباركودات التالية:</li>
+            <ul>
+                <li class="barcode">8901234567890</li>
+                <li class="barcode">1234567890123</li>
+                <li class="barcode">7891000100103</li>
+            </ul>
+            <li>اضغط زر "بحث"</li>
+            <li>انتظر ظهور النتائج (2-3 ثواني)</li>
+            <li>اضغط "إضافة إلى المنتجات" على أي نتيجة</li>
+            <li>تحقق من ظهور المنتج في القائمة</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>اختبار الكاميرا:</h2>
+        <ol>
+            <li>اضغط زر "كاميرا"</li>
+            <li>اسمح بالوصول للكاميرا</li>
+            <li>وجه الكاميرا نحو أي باركود</li>
+            <li>سيتم القراءة والبحث تلقائياً</li>
+        </ol>
+    </div>
+    
+    <div class="test-section">
+        <h2>المشاكل المحتملة وحلولها:</h2>
+        <ul>
+            <li><strong>لا تعمل الكاميرا:</strong> تأكد من السماح للموقع بالوصول للكاميرا</li>
+            <li><strong>لا تظهر الأيقونات:</strong> تأكد من اتصال الإنترنت</li>
+            <li><strong>مشاكل في العرض:</strong> استخدم متصفح حديث (Chrome, Firefox, Safari)</li>
+            <li><strong>البيانات لا تحفظ:</strong> تأكد من تفعيل JavaScript</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>حالة النظام:</h2>
+        <p id="status">جاري فحص النظام...</p>
+    </div>
+    
+    <script>
+        // فحص بسيط للنظام
+        window.onload = function() {
+            let status = [];
+            
+            // فحص localStorage
+            if (typeof(Storage) !== "undefined") {
+                status.push("✅ التخزين المحلي متاح");
+            } else {
+                status.push("❌ التخزين المحلي غير متاح");
+            }
+            
+            // فحص getUserMedia
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                status.push("✅ الكاميرا متاحة");
+            } else {
+                status.push("❌ الكاميرا غير متاحة");
+            }
+            
+            // فحص JavaScript
+            status.push("✅ JavaScript يعمل بشكل طبيعي");
+            
+            document.getElementById('status').innerHTML = status.join('<br>');
+        };
+    </script>
+</body>
+</html>

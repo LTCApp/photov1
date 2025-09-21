@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة المنتجات - البحث بالباركود</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-box"></i> نظام إدارة المنتجات</h1>
+            <p>أضف منتج جديد باستخدام الباركود</p>
+        </header>
+
+        <div class="barcode-section">
+            <div class="input-group">
+                <input type="text" id="barcodeInput" placeholder="أدخل رقم الباركود" class="barcode-input">
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i>
+                    بحث
+                </button>
+                <button id="cameraBtn" class="camera-btn">
+                    <i class="fas fa-camera"></i>
+                    كاميرا
+                </button>
+            </div>
+            
+            <div id="cameraSection" class="camera-section hidden">
+                <video id="video" autoplay></video>
+                <canvas id="canvas" class="hidden"></canvas>
+                <button id="stopCamera" class="stop-camera-btn">إيقاف الكاميرا</button>
+            </div>
+        </div>
+
+        <div id="loadingSection" class="loading-section hidden">
+            <div class="loader"></div>
+            <p>جارٍ البحث عن المنتج...</p>
+        </div>
+
+        <div id="searchResults" class="search-results hidden">
+            <h3>نتائج البحث</h3>
+            <div id="resultsContainer" class="results-container"></div>
+        </div>
+
+        <div class="products-section">
+            <h2><i class="fas fa-list"></i> المنتجات المضافة</h2>
+            <div id="productsContainer" class="products-container">
+                <!-- المنتجات ستظهر هنا -->
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <i class="fas fa-cube"></i>
+                <span id="totalProducts">0</span>
+                <p>إجمالي المنتجات</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-plus-circle"></i>
+                <span id="todayAdded">0</span>
+                <p>مضاف اليوم</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/quagga/0.12.1/quagga.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
